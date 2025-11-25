@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rent-A-Robe — Premium Verified Event Look Bundles</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #04122b;              /* dark blue background */
+    --card: #07203a;
+    --muted: #9fb6d9;
+    --accent-pink: #ff66b3;
+    --accent-blue: #4d79ff;
+    --glass: rgba(255,255,255,0.03);
+    --radius: 12px;
+    --max-width: 1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:#e8f3ff;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  /* Page container */
+  .page {
+    max-width: var(--max-width);
+    margin: 18px auto;
+    display: grid;
+    grid-template-columns: 110px 1fr 260px;
+    gap: 20px;
+    align-items: start;
+    padding: 0 16px;
+  }
+
+  /* LEFT - Logo column */
+  .left-col {
+    position: sticky;
+    top: 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  .logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,var(--accent-pink),var(--accent-blue));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:40px;color:white;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  }
+  .brand {
+    text-align:center;
+    font-weight:700;
+    font-size:14px;
+    color:#fff;
+    line-height:1;
+  }
+  .brand small { display:block;color:var(--muted); font-weight:400; font-size:12px;margin-top:6px; }
+
+  /* CENTER - main */
+  .main {
+    position: relative;
+  }
+
+  /* QUOTES (top slideshow) */
+  .quotes-wrap {
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+  }
+  .quote {
+    font-size:20px;
+    font-weight:600;
+    color:#fff;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 6px 10px;
+    opacity: 1;
+    transition: opacity .5s ease;
+  }
+  .quote.fade-out { opacity: 0; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 18px;
+    margin-top: 14px;
+  }
+
+  /* HERO center content */
+  .hero-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .hero-title {
+    text-align:center;
+    font-size:26px;
+    color:var(--accent-blue);
+    font-weight:700;
+    margin:8px 0 6px 0;
+  }
+  .hero-sub {
+    text-align:center;color:var(--muted);margin:0 0 12px 0;font-size:14px;
+  }
+  .hero-cta {
+    display:flex;gap:12px;justify-content:center;margin-top:12px;
+  }
+  .btn {
+    padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:700;
+    background: linear-gradient(90deg,var(--accent-pink),var(--accent-blue)); color:white;
+    box-shadow: 0 8px 26px rgba(77,121,255,0.08);
+  }
+  .btn-ghost {
+    background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04);padding:9px 14px;border-radius:10px;cursor:pointer;
+  }
+
+  /* RIGHT - navigation column */
+  .right-col {
+    position: sticky;
+    top: 24px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .nav-card {
+    background: var(--card);
+    padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-card h4 { margin:0;color:var(--accent-blue) }
+  .nav-list { margin-top:8px; display:flex;flex-direction:column; gap:6px; }
+  .nav-list a { color:var(--muted); padding:8px;border-radius:8px; display:block }
+  .nav-list a:hover { background: rgba(255,255,255,0.02); color: #fff; }
+
+  .cart-btn {
+    margin-top:6px;
+    background: linear-gradient(90deg,var(--accent-blue),var(--accent-pink));
+    color:white;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+
+  /* Why choose us - filter options */
+  .why {
+    margin-top:12px;
+    padding:12px;background:var(--card);border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+  }
+  .why h3 { color:var(--accent-blue); margin:0 0 6px 0 }
+  .filters { display:flex; gap:10px; margin-top:8px; flex-wrap:wrap }
+  .filter-btn { padding:8px 12px; border-radius:999px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); cursor:pointer }
+  .filter-btn.active { background: linear-gradient(90deg,var(--accent-pink),var(--accent-blue)); color: #fff; border:none; box-shadow:0 8px 20px rgba(77,121,255,0.06) }
+
+  /* SECTION titles */
+  .section-title {
+    margin-top:20px;color:var(--accent-blue);font-size:20px;margin-bottom:10px;font-weight:700;
+  }
+
+  /* EVENTS - grid layout (no horizontal scroll) */
+  .event-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+    margin-top:10px;
+  }
+
+  /* product card style */
+  .product-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 26px rgba(0,0,0,0.5);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .product-card img{width:100%;height:220px;object-fit:cover;border-radius:8px}
+  .p-title{font-weight:700;color:#fff;margin:0;font-size:16px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .badge{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);color:var(--muted)}
+  .badge.verified{background:linear-gradient(90deg,var(--accent-blue),var(--accent-pink));color:#fff}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .price{font-weight:800;color:white;background:linear-gradient(90deg,var(--accent-blue),var(--accent-pink));padding:6px 10px;border-radius:8px}
+  .rating{color:var(--muted);font-size:13px}
+  .views{color:var(--muted);font-size:12px}
+  .actions { display:flex; gap:8px; margin-top:10px }
+  .actions button { flex:1;padding:10px;border-radius:8px;border:none;cursor:pointer;font-weight:700 }
+  .view-btn { background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted) }
+  .rent-btn { background:linear-gradient(90deg,var(--accent-pink),var(--accent-blue));color:white }
+
+  /* REVIEWS */
+  .reviews-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-top:10px }
+  .review-card { background:var(--card); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03) }
+  .review-card strong { color:var(--accent-pink) }
+
+  /* FEEDBACK */
+  .feedback-form { margin-top:10px; display:grid; gap:8px }
+  input,textarea,select { padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf3ff }
+  textarea { min-height:100px; resize:vertical }
+  .submit-btn { background:linear-gradient(90deg,var(--accent-pink),var(--accent-blue));color:white;padding:10px;border-radius:8px;border:none;cursor:pointer;font-weight:700 }
+
+  /* FOOTER */
+  footer { margin-top:18px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px }
+
+  /* MODAL */
+  .modal-backdrop { display:none; position:fixed; inset:0; background: rgba(2,6,23,0.65); align-items:center; justify-content:center; z-index:90; padding:18px }
+  .modal { background: linear-gradient(180deg,#07223b,#06172b); border-radius:12px; padding:16px; max-width:900px; width:100%; color:#eaf3ff; box-shadow:0 40px 90px rgba(0,0,0,0.7) }
+  .modal .row { display:flex; gap:12px; align-items:flex-start }
+  .modal img { width:320px; height:380px; object-fit:cover; border-radius:8px }
+  .modal h3 { margin:0; color:var(--accent-blue) }
+  .modal p { color:var(--muted) }
+
+  /* Toast */
+  .toast { position:fixed; right:18px; bottom:18px; background:linear-gradient(90deg,var(--accent-pink),var(--accent-blue)); color:white; padding:12px 16px; border-radius:10px; display:none; z-index:100 }
+
+  /* Responsive */
+  @media (max-width:1000px){
+    .page { grid-template-columns: 90px 1fr; }
+    .right-col { display:none }
+    .hero-grid { grid-template-columns: 1fr }
+    .modal img { display:none }
+  }
+  @media (max-width:600px){
+    .page { grid-template-columns: 72px 1fr; padding:0 8px; }
+    .logo { width:68px; height:68px; font-size:34px }
+    .product-card img { height:180px }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- LEFT: logo -->
+  <div class="left-col" aria-hidden="false">
+    <div class="logo">R</div>
+    <div class="brand">Rent-A-Robe<small>Event Look Rentals</small></div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- QUOTES (slideshow top) -->
+    <div class="quotes-wrap" id="quotesWrap">
+      <div class="quote" id="quoteText">“Style is a way to say who you are without having to speak.”</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-grid" style="margin-top:14px">
+      <div class="hero-card">
+        <div class="hero-title">Premium Verified Event Look Bundles</div>
+        <div class="hero-sub">Quality checked • Outfit history • Complete event-ready bundles</div>
+
+        <div style="display:flex;justify-content:center;margin-top:8px;gap:12px">
+          <button class="btn" onclick="scrollToSection('events')">Select An Event</button>
+          <button class="btn-ghost" onclick="scrollToSection('collections')">Collections</button>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);text-align:center;font-size:13px">Use filters (right) to surface bundles that value Quality, History or Complete Look.</div>
+      </div>
+
+      <aside class="hero-card" style="padding:12px;">
+        <h4 style="color:var(--accent-blue);margin:0 0 6px 0">Quick Pages</h4>
+        <nav style="display:flex;flex-direction:column;gap:8px">
+          <a href="#events">• Select Event</a>
+          <a href="#collections">• Collections</a>
+          <a href="#why">• Why Choose Us</a>
+          <a href="#reviews">• Reviews</a>
+          <a href="#pricing">• Pricing</a>
+          <a href="#contact">• Contact</a>
+        </nav>
+
+        <div style="margin-top:12px">
+          <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why" class="why" aria-label="why">
+      <h3>Why choose Rent-A-Robe?</h3>
+      <div style="color:var(--muted);margin-top:6px">Not just a dress.
+        You get a complete event look bundle – outfit + matching accessories (and maybe footwear/props depending on your idea).
+        No need to run to 3–4 shops or apps. All pieces in the bundle are
+        Handpicked
+        High-quality fabric
+        Trend-checked (latest styles, event-appropriate)
+        So it feels like a stylist-approved look, not a mix-and-match gamble. 
+        Select any filter to prioritize bundles that emphasize that attribute.</div>
+      <div class="filters" id="filterGroup" style="margin-top:12px">
+        <button class="filter-btn active" data-key="all">All</button>
+        <button class="filter-btn" data-key="quality">🔍 Quality Assurance</button>
+        <button class="filter-btn" data-key="history">📜 Outfit History</button>
+        <button class="filter-btn" data-key="complete">🎯 Complete Event Look</button>
+      </div>
+    </section>
+
+    <!-- EVENTS / PRODUCTS -->
+    <section id="events" style="margin-top:18px">
+      <div class="section-title">Select Event</div>
+
+      <!-- event tabs (JS-generated) -->
+      <div id="eventTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+
+      <!-- PRODUCTS grid (vertical scroll only) -->
+      <div id="eventsGrid" class="event-grid" style="margin-top:12px"></div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section id="collections" style="margin-top:22px">
+      <div class="section-title">Collections</div>
+      <div style="color:var(--muted);margin-bottom:10px">Handpicked featured bundles</div>
+      <div class="event-grid" id="collectionsGrid">
+        <!-- JS fills featured -->
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" style="margin-top:22px">
+      <div class="section-title">Customer Reviews</div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" style="margin-top:22px">
+      <div class="section-title">Pricing (Sample)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <div class="product-card" style="min-width:220px;padding:12px">
+          <h4 class="p-title">1 Day Rental</h4>
+          <div style="color:var(--muted);margin-top:8px">Base price per day • Deposit extra</div>
+          <div style="margin-top:8px;color:var(--muted)"><strong>Example:</strong> Lehenga ₹2,499/day • Deposit ₹1,000</div>
+        </div>
+        <div class="product-card" style="min-width:220px;padding:12px">
+          <h4 class="p-title">3 Day Pack</h4>
+          <div style="color:var(--muted);margin-top:8px">Discounted for events spanning multiple days</div>
+        </div>
+        <div class="product-card" style="min-width:220px;padding:12px">
+          <h4 class="p-title">Styling Add-ons</h4>
+          <div style="color:var(--muted);margin-top:8px">Makeup / Hairstyling / Accessories (additional)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FEEDBACK -->
+    <section id="contact" style="margin-top:22px">
+      <div class="section-title">Feedback & Contact</div>
+      <div style="color:var(--muted);margin-top:8px">We appreciate your feedback — demo form submits locally.</div>
+
+      <form id="feedbackForm" class="feedback-form" onsubmit="submitFeedback(event)" style="margin-top:10px">
+        <input id="nameField" placeholder="Full name" required>
+        <input id="emailField" type="email" placeholder="Email address" required>
+        <select id="ratingField" required>
+          <option value="">Select rating</option>
+          <option>5 - Excellent</option>
+          <option>4 - Very Good</option>
+          <option>3 - Good</option>
+          <option>2 - Fair</option>
+          <option>1 - Poor</option>
+        </select>
+        <textarea id="messageField" placeholder="Your feedback / message"></textarea>
+        <button class="submit-btn" type="submit">Submit Feedback</button>
+      </form>
+
+      <div id="feedbackNote" style="color:var(--muted);margin-top:8px"></div>
+    </section>
+
+  </main>
+
+  <!-- RIGHT COLUMN (nav + cart + filters copy) -->
+  <aside class="right-col">
+    <div class="nav-card">
+      <h4>Pages</h4>
+      <div class="nav-list">
+        <a href="#events">Select Event</a>
+        <a href="#collections">Collections</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="nav-card">
+      <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCountRight">0</span>)</button>
+    </div>
+
+    <div class="nav-card">
+      <h4 style="margin:0;color:var(--accent-blue)">Quick Filters</h4>
+      <div style="color:var(--muted);margin-top:8px;font-size:13px">Pick what matters most</div>
+      <div class="filters" style="margin-top:10px">
+        <button class="filter-btn active" data-key="all" onclick="applyTopFilter('all')">All</button>
+        <button class="filter-btn" data-key="quality" onclick="applyTopFilter('quality')">Quality</button>
+        <button class="filter-btn" data-key="history" onclick="applyTopFilter('history')">History</button>
+        <button class="filter-btn" data-key="complete" onclick="applyTopFilter('complete')">Complete</button>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Modal (wide) -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <div class="modal" role="dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong id="modalTitle">Bundle Title</strong>
+      <button style="background:transparent;border:none;color:var(--accent-pink);cursor:pointer;font-size:18px" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="row">
+      <img id="modalImg" src="" alt="bundle image">
+      <div style="flex:1">
+        <h3 id="modalName"></h3>
+        <div id="modalStory" style="color:var(--muted);margin-top:6px"></div>
+        <p id="modalDesc" style="color:var(--muted);margin-top:10px"></p>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+          <div class="price" id="modalPrice">₹ 999/day</div>
+          <div class="rating" id="modalRating">⭐ 4.8</div>
+          <div style="color:var(--muted);font-size:13px">Hygiene score: 9.6/10</div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <button class="view-btn" onclick="addToCartFromModal()">Add to Cart</button>
+          <button class="rent-btn" onclick="rentNow()">Rent Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================= Data ========================= */
+const QUOTES = [
+  "“Style is a way to say who you are without having to speak.”",
+  "“Dress shabbily and they remember the dress; dress impeccably and they remember the woman.”",
+  "“Good clothes open all doors.”",
+  "“Clothes mean nothing until someone lives in them.”",
+  "“Fashion is the armor to survive the reality of everyday life.”"
+];
+
+const EVENTS = [
+  { key:'wedding', label:'Wedding' },
+  { key:'farewell', label:'Farewell' },
+  { key:'festival', label:'Festival' },
+  { key:'party', label:'Party / Cocktail' },
+  { key:'traditional', label:'Traditional Function' }
+];
+
+/* bundles by event (6 each) */
+const BUNDLES = {
+  wedding: [
+    { id:'w1', name:'Royal Silk Lehenga', img:'WhatsApp Image 2025-11-24 at 9.03.20 PM.jpeg', price:2499, rating:4.9, views:720, tags:['quality','history'], meta:'Silk blend • Steam-cleaned' },
+    { id:'w2', name:'Bridal Embroidered Set', img:'WhatsApp Image 2025-11-24 at 9.03.37 PM.jpeg', price:2799, rating:4.8, views:560, tags:['quality','complete'], meta:'Hand-embroidered • Dry clean' },
+    { id:'w3', name:'Designer Lehenga 3', img:'WhatsApp Image 2025-11-24 at 9.04.08 PM.jpeg', price:2199, rating:4.6, views:430, tags:['history'], meta:'Designer piece • Steam clean' },
+    { id:'w4', name:'Velvet Bridal Gown', img:'WhatsApp Image 2025-11-24 at 9.04.50 PM.jpeg', price:1999, rating:4.7, views:390, tags:['complete'], meta:'Velvet • Dry clean' },
+    { id:'w5', name:'Silk & Zari Set', img:'WhatsApp Image 2025-11-24 at 9.09.16 PM.jpeg', price:2399, rating:4.5, views:310, tags:['quality'], meta:'Silk • Steam-cleaned' },
+    { id:'w6', name:'Handcrafted Lehenga', img:'WhatsApp Image 2025-11-24 at 9.11.14 PM.jpeg', price:2699, rating:4.9, views:850, tags:['history','complete'], meta:'Handcrafted • Special care' }
+  ],
+  farewell: [
+    { id:'f1', name:'Farewell Queen Dress', img:'WhatsApp Image 2025-11-25 at 6.55.44 AM (1).jpeg', price:1499, rating:4.6, views:420, tags:['complete'], meta:'Premium fabric • Cleaned' },
+    { id:'f2', name:'Cocktail Midi', img:'WhatsApp Image 2025-11-24 at 9.39.20 PM.jpeg', price:1299, rating:4.4, views:300, tags:['quality'], meta:'Soft satin • Dry clean' },
+    { id:'f3', name:'Velvet Party Dress', img:'WhatsApp Image 2025-11-24 at 9.43.37 PM.jpeg', price:1599, rating:4.7, views:380, tags:['history'], meta:'Velvet • Cleaned' },
+    { id:'f4', name:'Shimmer Gown', img:'WhatsApp Image 2025-11-24 at 10.27.28 PM.jpeg', price:1799, rating:4.8, views:480, tags:['complete'], meta:'Sequins • Special care' },
+    { id:'f5', name:'Retro Cocktail', img:'WhatsApp Image 2025-11-24 at 9.54.07 PM.jpeg', price:1199, rating:4.2, views:210, tags:['quality'], meta:'Retro fabric • Cleaned' },
+    { id:'f6', name:'Satin Midi', img:'WhatsApp Image 2025-11-24 at 10.37.33 PM.jpeg', price:1099, rating:4.3, views:160, tags:['history'], meta:'Satin • Basic care' }
+  ],
+  festival: [
+    { id:'fs1', name:'Festive Saree A', img:'WhatsApp Image 2025-11-24 at 9.42.05 PM.jpeg', price:1299, rating:4.7, views:410, tags:['quality'], meta:'Chiffon embroidery' },
+    { id:'fs2', name:'Embroidered Anarkali', img:'WhatsApp Image 2025-11-24 at 10.39.47 PM.jpeg', price:1399, rating:4.6, views:340, tags:['history'], meta:'Designer embroidery' },
+    { id:'fs3', name:'Brassie Ethnic Set', img:'WhatsApp Image 2025-11-24 at 10.40.10 PM.jpeg', price:1199, rating:4.4, views:220, tags:['complete'], meta:'Coordinated set' },
+    { id:'fs4', name:'Silk Festive Saree', img:'WhatsApp Image 2025-11-24 at 10.40.38 PM.jpeg', price:1499, rating:4.8, views:590, tags:['quality'], meta:'Pure silk' },
+    { id:'fs5', name:'Kurtis Set', img:'WhatsApp Image 2025-11-25 at 6.55.44 AM.jpeg', price:899, rating:4.1, views:120, tags:['history'], meta:'Local craft' },
+    { id:'fs6', name:'Designer Ethnic', img:'WhatsApp Image 2025-11-24 at 9.04.08 PM.jpeg', price:1599, rating:4.9, views:680, tags:['complete'], meta:'Designer pick' }
+  ],
+  party: [
+    { id:'p1', name:'Midnight Velvet', img:'WhatsApp Image 2025-11-24 at 9.43.37 PM.jpeg', price:1499, rating:4.6, views:430, tags:['quality'], meta:'Velvet texture' },
+    { id:'p2', name:'Boho Maxi', img:'WhatsApp Image 2025-11-24 at 10.36.52 PM.jpeg', price:899, rating:4.4, views:290, tags:['complete'], meta:'Boho vibes' },
+    { id:'p3', name:'Sequin Dream', img:'WhatsApp Image 2025-11-24 at 10.27.28 PM.jpeg', price:1399, rating:4.7, views:520, tags:['history'], meta:'Festival favorite' },
+    { id:'p4', name:'Slip Gown', img:'WhatsApp Image 2025-11-24 at 10.37.33 PM.jpeg', price:999, rating:4.5, views:260, tags:['quality'], meta:'Silky finish' },
+    { id:'p5', name:'Ruffled Mini', img:'WhatsApp Image 2025-11-24 at 10.38.18 PM.jpeg', price:1199, rating:4.3, views:200, tags:['complete'], meta:'Trendy pick' },
+    { id:'p6', name:'Statement Gown', img:'WhatsApp Image 2025-11-24 at 9.39.20 PM.jpeg', price:1699, rating:4.9, views:770, tags:['history'], meta:'Red carpet vibe' }
+  ],
+  traditional: [
+    { id:'t1', name:'Classic Silk Saree', img:'WhatsApp Image 2025-11-24 at 9.50.10 PM.jpeg', price:1399, rating:4.6, views:410, tags:['quality'], meta:'Handloom silk' },
+    { id:'t2', name:'Temple Weave', img:'WhatsApp Image 2025-11-24 at 10.40.38 PM.jpeg', price:1299, rating:4.5, views:350, tags:['history'], meta:'Traditional weave' },
+    { id:'t3', name:'Heritage Set', img:'WhatsApp Image 2025-11-24 at 9.11.14 PM.jpeg', price:1499, rating:4.8, views:610, tags:['complete'], meta:'Curated set' },
+    { id:'t4', name:'Banarasi Gown', img:'WhatsApp Image 2025-11-24 at 10.40.10 PM.jpeg', price:1699, rating:4.9, views:820, tags:['quality'], meta:'Banarasi silk' },
+    { id:'t5', name:'Handloom Saree', img:'WhatsApp Image 2025-11-24 at 9.50.10 PM.jpeg', price:1199, rating:4.3, views:240, tags:['history'], meta:'Crafted locally' },
+    { id:'t6', name:'Cultural Attire', img:'WhatsApp Image 2025-11-24 at 10.41.17 PM.jpeg', price:1599, rating:4.7, views:380, tags:['complete'], meta:'Event ready' }
+  ]
+};
+
+const REVIEWS = [
+  { name: 'Aditi', text: 'Loved the Lehenga — fit was perfect and delivery was on time! ★★★★★' },
+  { name: 'Neha',  text: 'The outfit history card made it special. Great experience. ★★★★☆' },
+  { name: 'Harika', text: 'Hygiene was excellent. Will rent again. ★★★★★' }
+];
+
+/* ====================== ROTATING QUOTES ====================== */
+let qIndex = 0;
+const quoteEl = document.getElementById('quoteText');
+function rotateQuote() {
+  quoteEl.classList.add('fade-out');
+  setTimeout(()=>{
+    quoteEl.textContent = QUOTES[qIndex];
+    quoteEl.classList.remove('fade-out');
+    qIndex = (qIndex + 1) % QUOTES.length;
+  }, 450);
+}
+setInterval(rotateQuote, 4000); // every 4 seconds
+// start immediately (already has initial text)
+
+/* ====================== RENDER EVENT TABS & PRODUCTS ====================== */
+const eventTabsContainer = document.getElementById('eventTabs');
+const eventsGrid = document.getElementById('eventsGrid');
+const collectionsGrid = document.getElementById('collectionsGrid');
+let currentEvent = 'wedding';
+let currentFilter = 'all';
+
+// build tabs
+EVENTS.forEach((ev, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn';
+  if(idx === 0) btn.classList.add('active');
+  btn.textContent = ev.label;
+  btn.onclick = () => { document.querySelectorAll('#eventTabs .filter-btn').forEach(x=>x.classList.remove('active')); btn.classList.add('active'); currentEvent = ev.key; renderProducts(); };
+  eventTabsContainer.appendChild(btn);
+});
+
+// render products for selected event (grid, filtered)
+function renderProducts(){
+  eventsGrid.innerHTML = '';
+  const items = (BUNDLES[currentEvent] || []).filter(it => currentFilter === 'all' ? true : (it.tags && it.tags.includes(currentFilter)));
+  items.forEach(it => {
+    const card = document.createElement('article');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <img src="${it.img}" alt="${it.name}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h4 class="p-title">${it.name}</h4>
+        <div class="badges">
+          ${it.tags.includes('quality') ? '<span class="badge">Quality</span>' : ''}
+          ${it.tags.includes('history') ? '<span class="badge">History</span>' : ''}
+          ${it.tags.includes('complete') ? '<span class="badge">Complete</span>' : ''}
+          <span class="badge verified">Verified</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="rating">⭐ ${it.rating}</div>
+        <div class="price">₹ ${it.price}/day</div>
+      </div>
+      <div style="color:var(--muted);font-size:13px">${it.meta} • ${it.views} views</div>
+      <div class="actions">
+        <button class="view-btn" onclick="openModal('${currentEvent}','${it.id}')">View</button>
+        <button class="rent-btn" onclick="addToCart('${currentEvent}','${it.id}')">Rent</button>
+      </div>
+    `;
+    eventsGrid.appendChild(card);
+  });
+  // if no items
+  if(items.length === 0){
+    eventsGrid.innerHTML = `<div style="color:var(--muted);padding:12px">No bundles match this filter.</div>`;
+  }
+}
+renderProducts();
+
+// Featured collections (first item from each event)
+function renderCollections(){
+  collectionsGrid.innerHTML = '';
+  Object.keys(BUNDLES).forEach(key => {
+    const it = BUNDLES[key][0];
+    const card = document.createElement('article');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <img src="${it.img}" alt="${it.name}">
+      <h4 class="p-title">${it.name}</h4>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="rating">⭐ ${it.rating}</div>
+        <div class="price">₹ ${it.price}/day</div>
+      </div>
+      <div style="margin-top:8px;color:var(--muted)">${it.meta}</div>
+      <div style="margin-top:8px" class="actions">
+        <button class="view-btn" onclick="openModal('${key}','${it.id}')">View</button>
+        <button class="rent-btn" onclick="addToCart('${key}','${it.id}')">Rent</button>
+      </div>
+    `;
+    collectionsGrid.appendChild(card);
+  });
+}
+renderCollections();
+
+/* ====================== REVIEWS ====================== */
+const reviewsGrid = document.getElementById('reviewsGrid');
+REVIEWS.forEach(r => {
+  const rc = document.createElement('div');
+  rc.className = 'review-card';
+  rc.innerHTML = `<strong>${r.name}</strong><p style="margin-top:8px;color:var(--muted)">${r.text}</p>`;
+  reviewsGrid.appendChild(rc);
+});
+
+/* ====================== FILTERS ====================== */
+document.querySelectorAll('#filterGroup .filter-btn').forEach(btn => {
+  btn.addEventListener('click', ()=> {
+    document.querySelectorAll('#filterGroup .filter-btn').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.key;
+    renderProducts();
+    // sync right column filters (if present)
+    document.querySelectorAll('.right-col .filter-btn').forEach(x=>x.classList.remove('active'));
+    const rightBtn = Array.from(document.querySelectorAll('.right-col .filter-btn')).find(x=>x.dataset.key === currentFilter);
+    if(rightBtn) rightBtn.classList.add('active');
+  });
+});
+function applyTopFilter(key){
+  // sync top filters
+  document.querySelectorAll('#filterGroup .filter-btn').forEach(x=>x.classList.remove('active'));
+  const topBtn = Array.from(document.querySelectorAll('#filterGroup .filter-btn')).find(x=>x.dataset.key===key);
+  if(topBtn) topBtn.classList.add('active');
+  currentFilter = key;
+  renderProducts();
+}
+
+/* ====================== MODAL ====================== */
+const modalBackdrop = document.getElementById('modalBackdrop');
+function openModal(category,id){
+  const item = (BUNDLES[category]||[]).find(x=>x.id===id);
+  if(!item) return;
+  document.getElementById('modalTitle').textContent = item.name;
+  document.getElementById('modalImg').src = item.img;
+  document.getElementById('modalName').textContent = item.name;
+  document.getElementById('modalStory').textContent = `Dress History: Rented ${Math.floor(Math.random()*20)+1} times • Verified quality check`;
+  document.getElementById('modalDesc').textContent = item.meta + ' • Delivery: 2-4 days • Return window: 1 day after event';
+  document.getElementById('modalPrice').textContent = '₹ ' + item.price + '/day';
+  document.getElementById('modalRating').textContent = '⭐ ' + item.rating;
+  modalBackdrop.style.display = 'flex';
+  modalBackdrop.setAttribute('aria-hidden','false');
+}
+function closeModal(){ modalBackdrop.style.display='none'; modalBackdrop.setAttribute('aria-hidden','true'); }
+
+/* ====================== CART ================ */
+let cartCount = 0;
+function addToCart(cat,id){
+  const item = (BUNDLES[cat]||[]).find(x=>x.id===id);
+  if(!item) return;
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  document.getElementById('cartCountRight').textContent = cartCount;
+  showToast(`${item.name} added to cart`);
+}
+function addToCartFromModal(){
+  const name = document.getElementById('modalTitle').textContent;
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  document.getElementById('cartCountRight').textContent = cartCount;
+  showToast(`${name} added to cart`);
+}
+function openCart(){
+  alert(`Cart demo — ${cartCount} item(s). For your presentation explain deposit, checkout flow and delivery timeline (demo).`);
+}
+function rentNow(){
+  alert('Rent now demo — for submission explain checkout & deposit policy. (Demo)');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(()=> t.style.display = 'none', 2000);
+}
+
+/* ================== FEEDBACK FORM ================== */
+function submitFeedback(e){
+  e.preventDefault();
+  const n = document.getElementById('nameField').value.trim();
+  const em = document.getElementById('emailField').value.trim();
+  const r = document.getElementById('ratingField').value;
+  const m = document.getElementById('messageField').value.trim();
+  if(!n || !em){ document.getElementById('feedbackNote').textContent = 'Please enter name and email'; return; }
+  document.getElementById('feedbackNote').textContent = `Thank you ${n}! Feedback submitted (demo).`;
+  document.getElementById('feedbackForm').reset();
+}
+
+/* ================== utility scroll ================== */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* initialize cart counters & initial states */
+document.getElementById('cartCount').textContent = cartCount;
+document.getElementById('cartCountRight').textContent = cartCount;
+
+</script>
+<footer style="background-color:#530f8a; color:white; text-align:center; padding:20px; margin-top:40px; font-size:0.95em;">
+    <p>© 2025 Rent-A-Robe — All Rights Reserved</p>
+    <p style="color:#e9eaf1;">Designed with mindfulness 💚</p>
+  </footer>
+</body>
+</html>
